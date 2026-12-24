@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ユーザー設定 | PILEMICON</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <style>html { background: #152027; }</style>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        const rawSession = window.localStorage.getItem("sb-lpqglxkyucpvuaqbkrvr-auth-token");
+        const session = rawSession ? JSON.parse(rawSession) : null;
+        const userId = session?.user?.id;
+        const cachedName = userId
+          ? window.localStorage.getItem(`pilemicon-member-display-name:${userId}`)
+          : "";
+        const rawAuthSummary = userId
+          ? window.localStorage.getItem(`pilemicon-member-auth-summary:${userId}`)
+          : "";
+        const authSummary = rawAuthSummary ? JSON.parse(rawAuthSummary) : null;
+        if (cachedName) document.documentElement.dataset.settingsMemberDisplayName = cachedName;
+        if (session?.user?.email) document.documentElement.dataset.settingsMemberEmail = session.user.email;
+        if (Array.isArray(authSummary?.providers)) {
+          document.documentElement.dataset.settingsMemberProviders = JSON.stringify(authSummary.providers);
+        }
+      } catch (error) {
+        // The authenticated profile check remains the fallback when storage is unavailable.
+      }
+    }());
+  </script>
+  <script type="module" crossorigin src="./assets/settings-idyehzes.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
+  <link rel="modulepreload" crossorigin href="./assets/member-identity-list-OwxN9DUj.js">
+  <link rel="modulepreload" crossorigin href="./assets/auth-client-D4XASf0u.js">
+  <link rel="modulepreload" crossorigin href="./assets/member-profile-cache-DjPRu59h.js">
+  <link rel="stylesheet" crossorigin href="./assets/soft-surfaces-ChapqFbL.css">
+  <link rel="stylesheet" crossorigin href="./assets/app-shell-DS6ys4KI.css">
+</head>
+<body class="service-page service-page--settings-pending">
+  <main class="service-shell">
+    <header class="service-header">
+      <a class="service-brand" href="home.html">PILEMICON</a>
+      <span class="service-page-location">ユーザー設定</span>
+      <div class="service-actions" style="margin-left:auto">
+        <a class="service-button" id="settingsLibraryLink" href="library.html">マイページへ戻る</a>
+      </div>
+    </header>
+    <section class="service-main service-settings">
+      <h1>ユーザー設定</h1>
+      <div class="service-settings-stack">
+        <section class="service-card service-settings-card" aria-labelledby="settingsProfileTitle">
+          <span>MEMBER PROFILE</span>
+          <h2 id="settingsProfileTitle">ユーザー名</h2>
+          <form class="service-settings-form" id="settingsProfileForm">
+            <div class="service-settings-controls">
+              <input class="service-input" id="settingsDisplayName" name="displayName" type="text" maxlength="24" autocomplete="nickname" aria-label="ユーザー名" required>
+              <button class="service-button service-button--signal" id="settingsProfileSubmit" type="submit">変更を保存</button>
+            </div>
+          </form>
+          <p class="service-profile-identity" id="settingsAccountIdentity" hidden></p>
+          <p class="service-form-status" id="settingsStatus" role="status" aria-live="polite" hidden></p>
+        </section>
+        <section class="service-card service-settings-card" aria-labelledby="settingsAuthTitle">
+          <span>AUTHENTICATION</span>
+          <h2 id="settingsAuthTitle">連携</h2>
+          <div class="service-identity-list" id="settingsIdentityList" aria-live="polite" aria-busy="true"><p>連携状態を確認しています。</p></div>
+        </section>
+        <section class="service-card service-settings-card" aria-labelledby="settingsPlanTitle">
+          <span>PLAN</span>
+          <h2 id="settingsPlanTitle">現在のプラン</h2>
+          <div class="service-plan-summary"><strong>FREE</strong><p>現在は無料で、編集・プレビュー・ローカル保存・クラウド保存を利用できます。</p></div>
+          <p class="service-settings-note">有料プランや保存容量の追加は、サービス公開準備にあわせて案内します。</p>
+        </section>
+        <section class="service-card service-settings-card service-settings-card--plan-preview" id="settingsPlanPreview" hidden aria-labelledby="settingsPlanPreviewTitle">
+          <span>LOCAL TEST</span>
+          <h2 id="settingsPlanPreviewTitle">画像権限の確認</h2>
+          <p>このPC上だけで、編集画面の画像欄を無料会員・支援会員として表示します。</p>
+          <div class="service-plan-preview-controls" role="group" aria-label="画像権限のテスト表示">
+            <button class="service-button" type="button" data-image-plan-preview="free">無料会員</button>
+            <button class="service-button" type="button" data-image-plan-preview="supporter">支援会員</button>
+          </div>
+          <p class="service-settings-note" id="settingsPlanPreviewStatus" aria-live="polite"></p>
+        </section>
+        <section class="service-card service-settings-card service-settings-card--account" aria-labelledby="settingsAccountTitle">
+          <span>ACCOUNT</span>
+          <h2 id="settingsAccountTitle">この端末からログアウト</h2>
+          <div class="service-settings-actions">
+            <button class="service-button" id="settingsLogoutButton" type="button">ログアウト</button>
+          </div>
+        </section>
+        <section class="service-card service-settings-card service-settings-card--danger" aria-labelledby="settingsDeleteTitle">
+          <span>DELETE ACCOUNT</span>
+          <h2 id="settingsDeleteTitle">アカウントを削除</h2>
+          <p>クラウドに保存したシナリオを含む、アカウント内のデータを完全に削除します。</p>
+          <div class="service-settings-actions">
+            <button class="service-button service-button--danger" type="button" disabled>アカウントを削除 <small>準備中</small></button>
+          </div>
+          <p class="service-settings-note">アカウント削除は、再認証と専用の安全なサーバー処理を整えてから有効化します。</p>
+        </section>
+      </div>
+    </section>
+    <script>
+      (function () {
+        const displayName = document.documentElement.dataset.settingsMemberDisplayName;
+        const input = document.getElementById("settingsDisplayName");
+        const accountIdentity = document.getElementById("settingsAccountIdentity");
+        const identityList = document.getElementById("settingsIdentityList");
+        const email = document.documentElement.dataset.settingsMemberEmail;
+        const providers = JSON.parse(document.documentElement.dataset.settingsMemberProviders || "null");
+        if (!displayName || !input) return;
+        input.value = displayName;
+        if (email && accountIdentity) {
+          accountIdentity.textContent = `ログイン中: ${email}`;
+          accountIdentity.hidden = false;
+        }
+        if (Array.isArray(providers) && identityList) {
+          const labels = { email: "メールリンク", google: "Google", discord: "Discord" };
+          const linkedProviders = new Set(providers);
+          identityList.replaceChildren();
+          providers.forEach((providerName) => {
+            const item = document.createElement("div");
+            item.className = "service-identity-item";
+            const provider = document.createElement("strong");
+            provider.textContent = labels[providerName] || providerName;
+            const state = document.createElement("span");
+            state.textContent = "連携済み";
+            item.append(provider, state);
+            identityList.append(item);
+          });
+          ["google", "discord"].forEach((providerName) => {
+            if (linkedProviders.has(providerName)) return;
+            const item = document.createElement("div");
+            item.className = "service-identity-item service-identity-item--unlinked";
+            const provider = document.createElement("strong");
+            provider.textContent = labels[providerName];
+            const state = document.createElement("span");
+            state.textContent = "未連携";
+            item.append(provider, state);
+            identityList.append(item);
+          });
+        }
+        document.body.classList.remove("service-page--settings-pending");
+      }());
+    </script>
+    <footer class="service-footer"><span>Copyright © 2026 KIZAYUCHAN All Rights Reserved.</span><nav class="service-footer-links"><a href="about.html">PILEMICONとは</a><a href="terms.html">利用規約</a><a href="privacy.html">プライバシーポリシー</a><a href="commerce.html">特定商取引法に基づく表示</a><a href="rights.html">権利表記</a></nav></footer>
+  </main>
+</body>
+</html>

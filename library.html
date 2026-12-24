@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>マイページ | PILEMICON</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <style>html { background: #152027; }</style>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      const handoffKey = "pilemicon-library-auth-handoff";
+      const handoffMaxAge = 15000;
+
+      try {
+        const verifiedAt = Number(window.sessionStorage.getItem(handoffKey));
+        window.sessionStorage.removeItem(handoffKey);
+        if (Number.isFinite(verifiedAt) && Date.now() - verifiedAt <= handoffMaxAge) {
+          document.documentElement.dataset.libraryAuthHandoff = "true";
+        }
+
+        const rawSession = window.localStorage.getItem("sb-lpqglxkyucpvuaqbkrvr-auth-token");
+        const session = rawSession ? JSON.parse(rawSession) : null;
+        const cachedName = session?.user?.id
+          ? window.localStorage.getItem(`pilemicon-member-display-name:${session.user.id}`)
+          : "";
+        if (cachedName) document.documentElement.dataset.libraryMemberDisplayName = cachedName;
+      } catch (error) {
+        // Direct navigation keeps the safe auth-pending view.
+      }
+    }());
+  </script>
+  <script type="module" crossorigin src="./assets/library-bdUTG7ka.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
+  <link rel="modulepreload" crossorigin href="./assets/auth-client-D4XASf0u.js">
+  <link rel="modulepreload" crossorigin href="./assets/cloud-scenario-storage-CW02w4LD.js">
+  <link rel="modulepreload" crossorigin href="./assets/member-profile-cache-DjPRu59h.js">
+  <link rel="modulepreload" crossorigin href="./assets/member-identity-list-OwxN9DUj.js">
+  <link rel="modulepreload" crossorigin href="./assets/member-settings-dialog-BHBM8Gmp.js">
+  <link rel="stylesheet" crossorigin href="./assets/library-CtBwugMx.css">
+  <link rel="stylesheet" crossorigin href="./assets/soft-surfaces-ChapqFbL.css">
+  <link rel="stylesheet" crossorigin href="./assets/app-shell-DS6ys4KI.css">
+</head>
+<body class="service-page service-page--auth-pending">
+  <main class="service-shell service-shell--soft">
+    <header class="service-header">
+      <a class="service-brand" href="home.html">PILEMICON</a>
+      <span class="service-page-location">マイページ</span>
+      <div class="service-actions" style="margin-left:auto">
+        <a class="service-button service-button--signal" href="index.html">新しいシナリオを作る</a>
+        <button class="service-button service-account-link" id="libraryAccount" type="button" hidden></button>
+      </div>
+    </header>
+    <script>
+      (function () {
+        const displayName = document.documentElement.dataset.libraryMemberDisplayName;
+        const account = document.getElementById("libraryAccount");
+        if (!displayName || !account) return;
+        account.textContent = `${displayName}さん`;
+        account.hidden = false;
+      }());
+    </script>
+    <section class="service-main service-library">
+      <h1>マイページ</h1>
+      <h2 class="service-library-title">シナリオ一覧</h2>
+      <p class="service-form-status" id="libraryAuthStatus" role="status" aria-live="polite" hidden></p>
+      <div class="service-card" id="libraryScenarioList" aria-live="polite" aria-busy="true"><div class="service-record service-record--loading" aria-label="保存済みシナリオを読み込み中"><div class="service-record-tab"><span aria-hidden="true"></span></div><div class="service-record-body"><span class="service-record-id"></span><div class="service-loading-copy"><span class="service-loading-line service-loading-line--title"></span></div></div></div></div>
+    </section>
+    <footer class="service-footer"><span>Copyright © 2026 KIZAYUCHAN All Rights Reserved.</span><nav class="service-footer-links"><a href="about.html?returnTo=library.html">PILEMICONとは</a><a href="terms.html?returnTo=library.html">利用規約</a><a href="privacy.html?returnTo=library.html">プライバシーポリシー</a><a href="commerce.html?returnTo=library.html">特定商取引法に基づく表示</a><a href="rights.html?returnTo=library.html">権利表記</a></nav></footer>
+  </main>
+</body>
+</html>
