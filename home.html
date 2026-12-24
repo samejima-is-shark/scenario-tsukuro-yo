@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>html { background: #152027; }</style>
+  <title>PILEMICON | TRPGシナリオエディタ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="/assets/home-C4e7ENw4.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-P2Xu9kJm.js">
+  <link rel="modulepreload" crossorigin href="/assets/auth-client-D4XASf0u.js">
+  <link rel="modulepreload" crossorigin href="/assets/member-profile-cache-DjPRu59h.js">
+  <link rel="modulepreload" crossorigin href="/assets/member-identity-list-OwxN9DUj.js">
+  <link rel="modulepreload" crossorigin href="/assets/member-settings-dialog-BHBM8Gmp.js">
+  <link rel="stylesheet" crossorigin href="/assets/home-DOPB8wCO.css">
+  <link rel="stylesheet" crossorigin href="/assets/soft-surfaces-ChapqFbL.css">
+  <link rel="stylesheet" crossorigin href="/assets/app-shell-DS6ys4KI.css">
+</head>
+<body class="service-page">
+  <main class="service-shell service-shell--home service-shell--soft">
+    <header class="service-header">
+      <a class="service-brand" href="home.html">PILEMICON</a>
+      <span class="service-page-location">ホーム</span>
+      <div class="service-actions" style="margin-left:auto"><a class="service-button" id="homeAccountLink" href="login.html" data-guest-label="ログイン" data-member-label="マイページ">ログイン</a><button class="service-button service-account-link" id="homeMemberSettings" type="button" hidden></button></div>
+    </header>
+    <section class="home-launch" aria-labelledby="homeTitle">
+      <div class="home-launch-content">
+        <h1 class="home-launch-wordmark" id="homeTitle">PILEMICON<span>.</span></h1>
+        <span class="home-launch-reading">ぱいるみこん</span>
+        <p class="home-launch-message">構想をぱいるあっぷして、<br class="home-launch-mobile-break">シナリオを完成させよう！</p>
+        <div class="home-launch-actions">
+          <a class="home-launch-start" href="index.html" data-guest-label="ゲストとして始める" data-member-label="新しいシナリオを作る">ゲストとして始める</a>
+          <a class="home-launch-login" id="homeLibraryLink" href="login.html" data-guest-label="ログイン / マイページ" data-member-label="マイページを開く">ログイン / マイページ</a>
+        </div>
+        <span class="home-launch-access" data-guest-label="アカウントなしでも利用できます" data-member-label="クラウド保存も利用できます">アカウントなしでも利用できます</span>
+        <button class="home-launch-sample-trigger" id="openHomeSample" type="button" aria-haspopup="dialog">出力サンプルを見る <span aria-hidden="true">↗</span></button>
+      </div>
+    </section>
+    <footer class="service-footer"><span>Copyright © 2026 KIZAYUCHAN All Rights Reserved.</span><nav class="service-footer-links" aria-label="サイト情報と法務情報"><a href="about.html?returnTo=home.html">PILEMICONとは</a><a href="terms.html?returnTo=home.html">利用規約</a><a href="privacy.html?returnTo=home.html">プライバシーポリシー</a><a href="commerce.html?returnTo=home.html">特定商取引法に基づく表示</a><a href="rights.html?returnTo=home.html">権利表記</a></nav></footer>
+  </main>
+  <dialog class="home-sample-dialog" id="homeSampleDialog" aria-labelledby="homeSampleTitle">
+    <header class="home-sample-dialog-header">
+      <div><span class="home-sample-mono">OUTPUT SAMPLE / 001</span><h2 id="homeSampleTitle">出力サンプル</h2></div>
+      <form method="dialog"><button class="home-sample-dialog-close" type="submit" aria-label="サンプルを閉じる">×</button></form>
+    </header>
+    <div class="home-sample-dialog-body">
+      <p>シナリオを組み立てたあとの表示イメージです。</p>
+      <article class="home-sample-document">
+        <div class="home-sample-cover" aria-hidden="true"><div class="home-sample-orbit"></div><div class="home-sample-cross"></div><span>OBSERVATION RECORD / 001</span><span class="home-sample-coordinate">35° 41′ N<br>139° 41′ E</span></div>
+        <div class="home-sample-content"><div class="home-sample-heading"><span class="home-sample-mono">SCENARIO FILE</span><h3>月蝕の観測記録</h3><div class="home-sample-tags"><span>6版</span><span>2〜3人</span><span>3時間</span><span>秘匿なし</span></div></div><h4><span>01</span> 観測所へ</h4><h5>描写</h5><p>月蝕の夜、閉鎖された観測所に灯りがともる。机の上には、最後の観測記録だけが残されていた。</p><div class="home-sample-clue"><strong>古い観測ノート</strong><p>記録の日付は、今夜から三日先を示している。</p></div><div class="home-sample-result"><span class="home-sample-mono">SUCCESS</span><strong>成功</strong><p>ノートの余白に、地下観測室の座標を見つける。</p></div></div>
+      </article>
+    </div>
+  </dialog>
+  <script>
+    (function () {
+      const handoffKey = "pilemicon-home-auth-handoff";
+      const handoffMaxAge = 15000;
+
+      function getStoredSession() {
+        try {
+          const rawSession = window.localStorage.getItem("sb-lpqglxkyucpvuaqbkrvr-auth-token");
+          return rawSession ? JSON.parse(rawSession) : null;
+        } catch (error) {
+          return null;
+        }
+      }
+
+      function hydrateMemberSettingsName(session) {
+        try {
+          const userId = session?.user?.id;
+          const displayName = userId
+            ? window.localStorage.getItem(`pilemicon-member-display-name:${userId}`)
+            : "";
+          const memberSettingsButton = document.getElementById("homeMemberSettings");
+          if (!displayName || !memberSettingsButton) return;
+
+          memberSettingsButton.textContent = `${displayName}さん`;
+          memberSettingsButton.hidden = false;
+        } catch (error) {
+          // The verified module flow supplies the display name when storage is unavailable.
+        }
+      }
+
+      function applyMemberPresentation() {
+        document.querySelectorAll("[data-member-label]").forEach((element) => {
+          element.textContent = element.dataset.memberLabel;
+        });
+        const accountLink = document.getElementById("homeAccountLink");
+        accountLink.href = "library.html";
+        document.getElementById("homeLibraryLink").href = "library.html";
+      }
+
+      try {
+        const verifiedAt = Number(window.sessionStorage.getItem(handoffKey));
+        window.sessionStorage.removeItem(handoffKey);
+        const hasFreshHandoff = Number.isFinite(verifiedAt) && Date.now() - verifiedAt <= handoffMaxAge;
+        const storedSession = getStoredSession();
+        // This only prevents a visual guest flash. Supabase still verifies access asynchronously.
+        if (hasFreshHandoff || storedSession?.access_token) {
+          applyMemberPresentation();
+          hydrateMemberSettingsName(storedSession);
+        }
+      } catch (error) {
+        // The regular async auth check updates the home UI when storage is unavailable.
+      }
+    }());
+  </script>
+</body>
+</html>

@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ja" class="design-softconsole-preview" data-native-sticker data-category-palette="selected-shironezu-aitetsu" data-dark-study-blue data-console-field-material="raised" data-event-form="sticker" data-event-skin="sticker-canva54" data-event-heading="card">
+<head>
+  <script>try { const skin = localStorage.getItem("pilemicon.palette-study.skin"); if (["sticker-aitetsu-tint","sticker-canva54","sticker-canva26","sticker-canva72","sticker-canva73","sticker-canva93","sticker-canva94","sticker-canva99","sticker-kokuyu-four"].includes(skin)) document.documentElement.dataset.eventSkin = skin; } catch {}</script>
+  <script>if (new URLSearchParams(location.search).get("cloud")) document.documentElement.setAttribute("data-native-cloud-load", "");</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PILEMICON | 新デザイン動作確認</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script src="theme-ui.js"></script>
+  <script>
+    (function () {
+      const storageKey = "trpgScenarioToolLeftPanelWidth";
+      const minWidth = 520;
+
+      try {
+        const savedWidth = Number.parseInt(window.localStorage.getItem(storageKey) || "", 10);
+        if (!Number.isFinite(savedWidth)) return;
+
+        const viewportWidth = window.innerWidth || 1400;
+        const maxWidth = Math.min(860, Math.max(minWidth, viewportWidth - 360));
+        const width = Math.max(minWidth, Math.min(maxWidth, savedWidth));
+        document.documentElement.style.setProperty("--left-panel-width", `${width}px`);
+      } catch (error) {
+        // The editor keeps its stylesheet default when browser storage is unavailable.
+      }
+    }());
+  </script>
+  <script>
+    (function () {
+      const handoffKey = "pilemicon-editor-auth-handoff";
+      const handoffMaxAge = 15000;
+
+      try {
+        const verifiedAt = Number(window.sessionStorage.getItem(handoffKey));
+        window.sessionStorage.removeItem(handoffKey);
+        if (Number.isFinite(verifiedAt) && Date.now() - verifiedAt <= handoffMaxAge) {
+          document.documentElement.dataset.editorAuthHandoff = "true";
+        }
+
+        // Presentation hint only: authenticated API access remains Supabase-controlled.
+        const rawSession = window.localStorage.getItem("sb-lpqglxkyucpvuaqbkrvr-auth-token");
+        const session = rawSession ? JSON.parse(rawSession) : null;
+        if (session?.access_token) {
+          document.documentElement.dataset.editorAuthHint = "true";
+        }
+        const cachedName = session?.user?.id
+          ? window.localStorage.getItem(`pilemicon-member-display-name:${session.user.id}`)
+          : "";
+        if (cachedName) document.documentElement.dataset.editorMemberDisplayName = cachedName;
+      } catch (error) {
+        // The regular async auth check keeps the editor in its guest state when storage is unavailable.
+      }
+    }());
+  </script>
+  <script>
+    (function () {
+      const design = new URLSearchParams(window.location.search).get("design");
+      const themes = {
+        softmix: {
+          className: "design-softmix-preview",
+          href: "sampledesign/full-softmix-preview/theme.css",
+          layered: true
+        },
+        softrelief: {
+          className: "design-softrelief-preview",
+          href: "sampledesign/full-relief-preview/theme.css",
+          layered: true
+        },
+        layeredsheets: {
+          className: "design-layeredsheets-preview",
+          href: "sampledesign/full-layered-preview/theme.css",
+          layered: true
+        },
+        softconsole: {
+          className: "design-softconsole-preview",
+          href: "sampledesign/full-console-preview/theme.css",
+          layered: true
+        },
+        consolehierarchy: {
+          className: "design-softconsole-preview",
+          href: "sampledesign/console-hierarchy-preview/theme.css",
+          layered: true
+        },
+        consoleflathierarchy: {
+          className: "design-softconsole-preview",
+          href: "sampledesign/console-flat-hierarchy-preview/theme.css",
+          layered: true
+        },
+        consolethread: {
+          className: "design-softconsole-preview",
+          href: "sampledesign/console-thread-preview/theme.css",
+          layered: true
+        },
+        consolethreadselected: {
+          className: "design-softconsole-preview",
+          href: "sampledesign/console-thread-preview/selected-theme.css",
+          layered: true,
+          selectedPalette: true
+        },
+        hybrid: {
+          className: "design-hybrid-preview",
+          href: "sampledesign/hybrid-preview/hybrid-preview.css"
+        }
+      };
+      const theme = themes[design];
+      if (!theme) return;
+
+      document.documentElement.classList.add(theme.className);
+      const link = document.createElement("link");
+      link.id = "previewDesignStylesheet";
+      link.rel = "stylesheet";
+      link.href = theme.href;
+      if (theme.selectedPalette) {
+        document.documentElement.dataset.categoryPalette = "selected-shironezu-aitetsu";
+        document.documentElement.setAttribute("data-dark-study-blue", "");
+        link.setAttribute("blocking", "render");
+      }
+      if (theme.layered) {
+        const base = document.getElementById("editorBaseStylesheet");
+        link.addEventListener("load", () => {
+          link.dataset.ready = "true";
+          if (base && document.documentElement.classList.contains(theme.className)) {
+            base.media = "not all";
+          }
+        });
+        link.addEventListener("error", () => {
+          if (base) base.media = "all";
+          document.documentElement.classList.remove(theme.className);
+        });
+      }
+      document.head.append(link);
+    }());
+  </script>
+  
+  <script type="module" crossorigin src="/assets/editor-DPG-t-hS.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-P2Xu9kJm.js">
+  <link rel="modulepreload" crossorigin href="/assets/member-identity-list-OwxN9DUj.js">
+  <link rel="modulepreload" crossorigin href="/assets/auth-client-D4XASf0u.js">
+  <link rel="modulepreload" crossorigin href="/assets/cloud-scenario-storage-CW02w4LD.js">
+  <link rel="modulepreload" crossorigin href="/assets/member-profile-cache-DjPRu59h.js">
+  <link rel="modulepreload" crossorigin href="/assets/member-settings-dialog-BHBM8Gmp.js">
+  <link rel="stylesheet" crossorigin href="/assets/editor-BLxawDZJ.css">
+  <link rel="stylesheet" crossorigin href="/assets/soft-surfaces-ChapqFbL.css">
+</head>
+<body class="accordion-editor-ui" data-editor-ready="false">
+  <div id="appStatus" class="app-status" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+  <header class="app-shell-header">
+    <div class="app-shell-mainbar">
+      <a class="app-shell-brand" href="home.html">PILEMICON</a>
+      <span class="app-shell-location">エディター</span>
+      <div class="app-shell-context"><span id="editorSaveStatus" class="app-shell-context-kicker app-shell-save-status" data-state="new" role="status" aria-live="polite">未保存</span><strong id="editorWorkspaceTitle">新規シナリオ</strong></div>
+      <div class="app-shell-actions">
+        <div class="app-shell-document-actions" aria-label="ファイル操作">
+          <button class="button-tone-secondary button-size-toolbar-icon toolbar-icon-button" id="saveJsonButton" type="button" aria-label="バックアップを保存" data-tooltip="バックアップを保存">
+            <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i>
+          </button>
+          <button class="button-tone-secondary button-size-toolbar-icon toolbar-icon-button" id="loadJsonButton" type="button" aria-label="バックアップを読み込む" data-tooltip="バックアップを読み込む">
+            <i class="fa-solid fa-file-import" aria-hidden="true"></i>
+          </button>
+          <button class="button-tone-secondary button-size-toolbar-icon toolbar-icon-button" id="exportHtmlButton" type="button" aria-label="HTML保存" data-tooltip="HTML保存">
+            <i class="fa-solid fa-file-code" aria-hidden="true"></i>
+          </button>
+          <button class="button-tone-secondary button-size-toolbar-icon toolbar-icon-button" id="exportPdfButton" type="button" aria-label="PDF保存" data-tooltip="PDF保存" hidden>
+            <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+          </button>
+          <button class="button-tone-secondary button-size-toolbar-icon toolbar-icon-button" id="saveCloudButton" type="button" aria-label="クラウドに新規保存" data-tooltip="クラウドに新規保存" hidden>
+            <i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="palette-study" id="paletteStudyControl">
+          <button class="button-tone-secondary button-size-toolbar-icon toolbar-icon-button" id="paletteStudyButton" type="button" aria-label="配色" data-tooltip="配色" aria-controls="paletteStudyPanel" aria-expanded="false">
+            <i class="fa-solid fa-palette" aria-hidden="true"></i>
+          </button>
+          <div class="palette-study-panel" id="paletteStudyPanel" hidden>
+            <fieldset aria-label="テスト用の配色">
+          <label class="palette-study-option">
+            <input class="visually-hidden" type="radio" name="palette-study" value="sticker-aitetsu-tint" aria-label="01 白鼠 × 藍鉄">
+            <span aria-hidden="true">01</span>
+            <span class="palette-study-swatches" aria-hidden="true"><span style="--swatch:#dcdddd"></span><span style="--swatch:#fff6e8"></span><span style="--swatch:#426579"></span></span>
+          </label>
+          <label class="palette-study-option">
+            <input class="visually-hidden" type="radio" name="palette-study" value="sticker-canva54" aria-label="02 近代的＆都会的" checked>
+            <span aria-hidden="true">02</span>
+            <span class="palette-study-swatches" aria-hidden="true"><span style="--swatch:#b5c6cd"></span><span style="--swatch:#f8f1e5"></span><span style="--swatch:#f9ba32"></span></span>
+          </label>
+          <label class="palette-study-option">
+            <input class="visually-hidden" type="radio" name="palette-study" value="sticker-canva26" aria-label="03 中間＆多目的">
+            <span aria-hidden="true">03</span>
+            <span class="palette-study-swatches" aria-hidden="true"><span style="--swatch:#a5aeb0"></span><span style="--swatch:#eeeee9"></span><span style="--swatch:#ddbc95"></span></span>
+          </label>
+          <label class="palette-study-option">
+            <input class="visually-hidden" type="radio" name="palette-study" value="sticker-canva72" aria-label="04 かすんだグレー">
+            <span aria-hidden="true">04</span>
+            <span class="palette-study-swatches" aria-hidden="true"><span style="--swatch:#a8afaa"></span><span style="--swatch:#f7f1e5"></span><span style="--swatch:#2c4a52"></span></span>
+          </label>
+          <label class="palette-study-option">
+            <input class="visually-hidden" type="radio" name="palette-study" value="sticker-canva73" aria-label="05 都市の景観">
+            <span aria-hidden="true">05</span>
+            <span class="palette-study-swatches" aria-hidden="true"><span style="--swatch:#c5beba"></span><span style="--swatch:#efefe9"></span><span style="--swatch:#c5001a"></span></span>
+          </label>
+          <label class="palette-study-option">
+            <input class="visually-hidden" type="radio" name="palette-study" value="sticker-canva93" aria-label="06 陽気な青とピンク">
+            <span aria-hidden="true">06</span>
+            <span class="palette-study-swatches" aria-hidden="true"><span style="--swatch:#f5c4c4"></span><span style="--swatch:#fcfcfa"></span><span style="--swatch:#337bae"></span></span>
+          </label>
+          <label class="palette-study-option">
+            <input class="visually-hidden" type="radio" name="palette-study" value="sticker-canva94" aria-label="07 異国風＆インパクト大">
+            <span aria-hidden="true">07</span>
+            <span class="palette-study-swatches" aria-hidden="true"><span style="--swatch:#859fa5"></span><span style="--swatch:#f1eae3"></span><span style="--swatch:#f55449"></span></span>
+          </label>
+          <label class="palette-study-option">
+            <input class="visually-hidden" type="radio" name="palette-study" value="sticker-canva99" aria-label="08 くすんだ紫">
+            <span aria-hidden="true">08</span>
+            <span class="palette-study-swatches" aria-hidden="true"><span style="--swatch:#9c9ba2"></span><span style="--swatch:#f7ece5"></span><span style="--swatch:#e99787"></span></span>
+          </label>
+          <label class="palette-study-option">
+            <input class="visually-hidden" type="radio" name="palette-study" value="sticker-kokuyu-four" aria-label="09 刻由">
+            <span aria-hidden="true">09</span>
+            <span class="palette-study-swatches" aria-hidden="true"><span style="--swatch:#676978"></span><span style="--swatch:#77526f"></span><span style="--swatch:#535d8c"></span><span style="--swatch:#f2a8c6"></span></span>
+          </label>
+            </fieldset>
+          </div>
+        </div>
+        <button class="button-tone-secondary button-size-toolbar-icon toolbar-icon-button app-shell-theme-button" id="themeToggleButton" type="button" aria-label="ダークモードに切り替え" aria-pressed="false" data-tooltip="ダークモードに切り替え">
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        </button>
+        <a class="app-shell-link" id="editorAccountLink" href="login.html">ログイン</a>
+        <button class="app-shell-link" id="editorMemberMenuButton" type="button" aria-haspopup="dialog" aria-controls="editorMemberMenu" hidden></button>
+      </div>
+    </div>
+  </header>
+  <script>
+    (function () {
+      const hasMemberPresentationHint = document.documentElement.dataset.editorAuthHandoff === "true"
+        || document.documentElement.dataset.editorAuthHint === "true";
+      if (!hasMemberPresentationHint) return;
+
+      const accountLink = document.getElementById("editorAccountLink");
+      const memberMenuButton = document.getElementById("editorMemberMenuButton");
+      const saveCloudButton = document.getElementById("saveCloudButton");
+      const exportPdfButton = document.getElementById("exportPdfButton");
+      const displayName = document.documentElement.dataset.editorMemberDisplayName;
+      if (accountLink) {
+        accountLink.href = "library.html";
+        accountLink.textContent = "マイページ";
+      }
+      if (displayName && memberMenuButton) {
+        memberMenuButton.textContent = `${displayName}さん`;
+        memberMenuButton.hidden = false;
+      }
+      if (saveCloudButton) saveCloudButton.hidden = false;
+      if (exportPdfButton) exportPdfButton.hidden = false;
+    }());
+  </script>
+  <dialog class="editor-member-menu" id="editorMemberMenu" aria-labelledby="editorMemberMenuName">
+    <div class="editor-member-menu-head">
+      <div>
+        <span>MEMBER SETTINGS</span>
+        <strong id="editorMemberMenuName">ユーザー設定</strong>
+      </div>
+      <button class="editor-member-menu-close" id="editorMemberMenuClose" type="button" aria-label="閉じる" data-tooltip="閉じる"><span aria-hidden="true">&times;</span></button>
+    </div>
+    <div class="editor-member-menu-body">
+      <section class="editor-member-menu-section" aria-labelledby="editorMemberProfileTitle">
+        <span>MEMBER PROFILE</span>
+        <h2 id="editorMemberProfileTitle">ユーザー名</h2>
+        <form class="editor-member-menu-form" id="editorMemberProfileForm">
+          <input id="editorMemberDisplayName" type="text" maxlength="24" autocomplete="nickname" aria-label="ユーザー名" required>
+          <button type="submit" id="editorMemberProfileSubmit">変更を保存</button>
+        </form>
+        <p class="editor-member-menu-identity" id="editorMemberAccountIdentity" hidden></p>
+        <p class="editor-member-menu-status" id="editorMemberMenuStatus" role="status" aria-live="polite" hidden></p>
+      </section>
+      <section class="editor-member-menu-section" aria-labelledby="editorMemberAuthTitle">
+        <span>AUTHENTICATION</span>
+        <h2 id="editorMemberAuthTitle">連携</h2>
+        <div class="editor-member-menu-identities" id="editorMemberIdentityList" aria-live="polite" aria-busy="true"><p>連携状態を確認しています。</p></div>
+      </section>
+      <section class="editor-member-menu-section" aria-labelledby="editorMemberPlanTitle">
+        <span>PLAN</span>
+        <h2 id="editorMemberPlanTitle">現在のプラン</h2>
+        <div class="editor-member-menu-plan"><strong>FREE</strong><p>編集・プレビュー・ローカル保存・クラウド保存を利用できます。</p></div>
+      </section>
+      <section class="editor-member-menu-section editor-member-menu-section--plan-preview" id="editorMemberPlanPreview" hidden aria-labelledby="editorMemberPlanPreviewTitle">
+        <span>LOCAL TEST</span>
+        <h2 id="editorMemberPlanPreviewTitle">画像権限の確認</h2>
+        <p>このPC上だけで、画像欄の無料会員・支援会員表示を切り替えます。</p>
+        <div class="editor-member-menu-plan-preview" role="group" aria-label="画像権限のテスト表示">
+          <button type="button" data-image-plan-preview="free">無料会員</button>
+          <button type="button" data-image-plan-preview="supporter">支援会員</button>
+        </div>
+        <p class="editor-member-menu-plan-preview-status" id="editorMemberPlanPreviewStatus" aria-live="polite"></p>
+      </section>
+      <section class="editor-member-menu-section editor-member-menu-section--account" aria-labelledby="editorMemberAccountTitle">
+        <span>ACCOUNT</span>
+        <h2 id="editorMemberAccountTitle">この端末からログアウト</h2>
+        <button class="editor-member-menu-logout" id="editorMemberMenuLogout" type="button">ログアウト</button>
+      </section>
+      <section class="editor-member-menu-section editor-member-menu-section--danger" aria-labelledby="editorMemberDeleteTitle">
+        <span>DELETE ACCOUNT</span>
+        <h2 id="editorMemberDeleteTitle">アカウントを削除</h2>
+        <p>クラウドに保存したシナリオを含む、アカウント内のデータを完全に削除します。</p>
+        <button class="editor-member-menu-delete" type="button" disabled>アカウントを削除 <small>準備中</small></button>
+        <p class="editor-member-menu-note">再認証と専用の安全なサーバー処理を整えてから有効化します。</p>
+      </section>
+    </div>
+  </dialog>
+  <div class="app">
+    <aside class="panel left" spellcheck="false">
+      <div class="editor-intro-copy workspace-heading-band">
+          <div class="workspace-heading-content">
+            <p class="workspace-kicker">編集パネル</p>
+            <p class="workspace-heading-copy">構想をぱいるあっぷしてシナリオつくっちゃお～ぜ</p>
+          </div>
+        </div>
+      <div class="editor-scroll-frame" id="editorScrollFrame">
+      <div class="editor-top-stack">
+
+
+        <div class="accordion-section" data-panel-link-key="scenario-info">
+          <div class="accordion-header accordion-section-header dai-section" data-section-kind="scenario-info">
+            <div class="accordion-header-main">
+              <span class="accordion-header-kind">SCENARIO INFO</span>
+              <div class="accordion-heading">シナリオ概要</div>
+            </div>
+            <div class="mini-buttons">
+              <button class="button-tone-secondary button-size-icon" id="scenarioInfoToggleButton" type="button" aria-label="閉じる" aria-controls="scenarioInfoBody" aria-expanded="true" data-toggle-state="expanded" data-tooltip="閉じる">
+                <i class="fa-solid fa-angle-up" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+
+          <div id="scenarioInfoBody" class="accordion-body">
+            <div class="field">
+              <label for="scenarioTitle">シナリオタイトル</label>
+              <input id="scenarioTitle" type="text" placeholder="新規シナリオ">
+            </div>
+
+            <div class="meta-row">
+              <div class="field">
+                <label for="scenarioEdition">バージョン</label>
+                <select id="scenarioEdition">
+                  <option value="">未選択</option>
+                  <option value="6版">6版</option>
+                  <option value="7版">7版</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="scenarioSecret">秘匿HO</label>
+                <select id="scenarioSecret">
+                  <option value="">未選択</option>
+                  <option value="あり">あり</option>
+                  <option value="なし">なし</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="meta-row">
+              <div class="field">
+                <label for="scenarioPlayers">プレイ人数</label>
+                <input id="scenarioPlayers" type="text" placeholder="例：ソロ / 4人固定">
+              </div>
+
+              <div class="field">
+                <label for="scenarioTime">プレイ時間</label>
+                <input id="scenarioTime" type="text" placeholder="例：2時間 / 3-4時間">
+              </div>
+            </div>
+
+            <div class="meta-row">
+              <div class="field">
+                <label for="scenarioTrend">シナリオ傾向</label>
+                <input id="scenarioTrend" type="text" placeholder="例：現代日本 / クローズド">
+              </div>
+
+              <div class="field">
+                <label for="scenarioLoss">ロスト率</label>
+                <input id="scenarioLoss" type="text" placeholder="例：低 / 後遺症あり">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="scenarioExplorer">探索者について</label>
+              <input id="scenarioExplorer" type="text" placeholder="例：新規限定 / 継続可 / 事前関係あり">
+            </div>
+
+            <div class="field">
+              <label for="scenarioRecommendedSkill">推奨技能・その他</label>
+              <input id="scenarioRecommendedSkill" type="text" placeholder="例：目星 / 図書館 / 聞き耳">
+            </div>
+
+            <div class="field">
+              <label for="scenarioCoverInput">サムネイル</label>
+              <div class="image-dropzone scenario-cover-dropzone" id="scenarioCoverDropzone">
+                <img class="image-dropzone-preview" id="scenarioCoverPreview" alt="" hidden>
+                <p class="muted" id="scenarioCoverHint">画像をここにドラッグ＆ドロップ、または下のボタンから選択できます。</p>
+                <div class="mini-buttons">
+                  <button class="button-tone-secondary button-size-mini" id="scenarioCoverPickButton" type="button">画像を選ぶ</button>
+                  <button class="button-tone-danger button-size-mini" id="scenarioCoverClearButton" type="button" hidden>画像を削除</button>
+                </div>
+                <input id="scenarioCoverInput" type="file" accept="image/*" hidden>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-section" data-panel-link-key="prelude">
+          <div class="accordion-header accordion-section-header dai-section" data-section-kind="prelude">
+            <div class="accordion-header-main">
+              <span class="accordion-header-kind">PRELUDE</span>
+              <div class="accordion-heading">シナリオを始めるにあたって</div>
+            </div>
+            <div class="mini-buttons">
+              <button class="button-tone-secondary button-size-icon" id="preludeToggleButton" type="button" aria-label="閉じる" aria-controls="preludeBody" aria-expanded="true" data-toggle-state="expanded" data-tooltip="閉じる">
+                <i class="fa-solid fa-angle-up" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+
+          <div id="preludeBody" class="accordion-body">
+            <div class="console-prelude-fields">
+              <div class="field" data-panel-link-key="prelude-url">
+                <label for="preludeUrl">シナリオ配布場所</label>
+                <input id="preludeUrl" type="text" placeholder="URLを貼る">
+              </div>
+
+              <div class="field" data-panel-link-key="prelude-notice">
+                <label for="preludeNotice">事前に伝えたいこと</label>
+                <textarea id="preludeNotice" placeholder="事前説明や注意事項"></textarea>
+              </div>
+
+              <div class="field" data-panel-link-key="prelude-background">
+                <label for="preludeBackground">シナリオ背景</label>
+                <textarea id="preludeBackground" placeholder="背景や導入前提"></textarea>
+              </div>
+            </div>
+
+            <div class="accordion-block accordion-item accordion-panel accordion-prelude-panel accordion-prelude-panel--special accordion-prelude-panel--npc collapsible-editor-panel is-collapsed panel-collapsed" id="preludeNpcPanel" data-panel-link-key="prelude-npc" data-depth="1" data-variant="prelude-npc-panel-root" data-collapsed="true">
+              <div class="accordion-label-shell">
+                <div class="accordion-title-row">
+                  <div class="accordion-title">NPC情報</div>
+                </div>
+                <div class="accordion-controls">
+                  <div class="mini-buttons">
+                    <button class="button-tone-secondary button-size-icon" type="button" id="preludeNpcToggleButton" data-toggle-state="collapsed" aria-label="開く" aria-expanded="false" data-tooltip="開く">
+                      <i class="fa-solid fa-angle-down" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div id="preludeNpcBody" class="accordion-body collapsed-body">
+                <div id="preludeNpcList" class="accordion-prelude-list accordion-prelude-entry-list--npc accordion-list" data-list-kind="prelude-npc-entry" data-list-role="entry-list" data-list-depth="2"></div>
+                <div class="accordion-list-action-row">
+                  <button class="button-tone-secondary button-size-mini console-add-slot" type="button" id="preludeNpcAddButton">NPCを追加</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-block accordion-item accordion-panel accordion-prelude-panel accordion-prelude-panel--special accordion-prelude-panel--ho collapsible-editor-panel is-collapsed panel-collapsed" id="preludeHoPanel" data-panel-link-key="prelude-ho" data-depth="1" data-variant="prelude-ho-panel-root" data-collapsed="true">
+              <div class="accordion-label-shell">
+                <div class="accordion-title-row">
+                  <div class="accordion-title">ハンドアウト</div>
+                </div>
+                <div class="accordion-controls">
+                  <div class="mini-buttons">
+                    <button class="button-tone-secondary button-size-icon" type="button" id="preludeHoToggleButton" data-toggle-state="collapsed" aria-label="開く" aria-expanded="false" data-tooltip="開く">
+                      <i class="fa-solid fa-angle-down" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div id="preludeHoBody" class="accordion-body collapsed-body">
+                <div id="preludeHoList" class="accordion-prelude-list accordion-prelude-entry-list accordion-prelude-entry-list--ho accordion-list" data-list-kind="prelude-ho-entry" data-list-depth="2"></div>
+                <div class="accordion-list-action-row">
+                  <button class="button-tone-secondary button-size-mini console-add-slot" type="button" id="preludeHoAddButton">ハンドアウトを追加</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-block accordion-item accordion-panel accordion-prelude-panel accordion-prelude-panel--special accordion-prelude-panel--item collapsible-editor-panel is-collapsed panel-collapsed" id="preludeItemPanel" data-depth="1" data-variant="prelude-item-panel-root" data-collapsed="true">
+              <div class="accordion-label-shell">
+                <div class="accordion-title-row">
+                  <div class="accordion-title">項目を追加</div>
+                </div>
+                <div class="accordion-controls">
+                  <div class="mini-buttons">
+                    <button class="button-tone-secondary button-size-icon" type="button" id="preludeItemToggleButton" data-toggle-state="collapsed" aria-label="開く" aria-expanded="false" data-tooltip="開く">
+                      <i class="fa-solid fa-angle-down" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div id="preludeItemBody" class="accordion-body collapsed-body">
+                <div id="preludeItemList" class="accordion-prelude-list accordion-prelude-entry-list accordion-prelude-entry-list--item accordion-list" data-list-kind="prelude-item-entry" data-list-depth="2"></div>
+                <div class="accordion-list-action-row">
+                  <button class="button-tone-secondary button-size-mini console-add-slot" type="button" id="preludeItemAddButton">項目を追加</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar" id="topToolbar">
+        <button class="button-tone-secondary button-size-default" id="addSectionButton">セクション追加</button>
+        <button class="button-tone-danger button-size-default" id="resetButton">セクションクリア</button>
+        <div class="toolbar-end-group">
+          <button class="button-tone-secondary button-size-toolbar-icon button-role-scroll toolbar-icon-button scroll-bottom-button scroll-icon-button" id="scrollBottomButton" type="button" aria-label="一番下へ" data-tooltip="一番下へ">
+            <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <input id="loadJsonInput" type="file" accept=".plmc,.pilemicon,.json,application/zip,application/json" hidden>
+
+      <div class="section-list" id="sectionList"></div>
+      </div>
+    </aside>
+
+    <div class="resize-handle" id="resizeHandle" aria-hidden="true"></div>
+
+    <section class="panel right">
+      <div class="preview-scroll-frame">
+        <div class="preview-fixed-head workspace-heading-band">
+          <div class="workspace-heading-content">
+            <p class="workspace-kicker">プレビューパネル</p>
+            <p class="workspace-heading-copy">🐰＜あなたならシナリオ完成させられます…！）🐺＜さぁ、やるんだ。）</p>
+          </div>
+          <div class="preview-outline-panel">
+            <button class="button-tone-secondary button-size-outline-toggle button-role-outline-toggle preview-outline-toggle" id="previewOutlineToggle" type="button" aria-label="ナビを閉じる" data-tooltip="目次">
+              <i class="fa-solid fa-bars-staggered" aria-hidden="true"></i>
+              <span class="preview-outline-toggle-label">目次</span>
+            </button>
+            <aside class="preview-outline" id="previewOutline" aria-label="目次"></aside>
+          </div>
+        </div>
+        <div class="preview-scroll-viewport">
+          <div class="preview-shell">
+            <div class="preview-article" id="preview"></div>
+            <div class="preview-outline-spacer" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  
+</body>
+</html>
